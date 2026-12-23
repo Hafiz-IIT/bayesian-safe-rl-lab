@@ -1,6 +1,6 @@
-# Bayesian Safe RL Lab
+# Gaussian Uncertainty Action Gate
 
-A compact decision-gating prototype that updates a scalar Gaussian belief from observations and uses an uncertainty interval to choose between ALLOW, VERIFY, and BLOCK.
+A scalar Gaussian-belief prototype that uses an uncertainty interval to choose between ALLOW, VERIFY, and BLOCK. It is not a reinforcement-learning implementation.
 
 ## Research question
 How should uncertainty in a predicted hazard influence whether an autonomous controller proceeds, gathers more evidence, or defers an action?

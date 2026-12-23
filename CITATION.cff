@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Bayesian Safe RL Lab"
+title: "Gaussian Uncertainty Action Gate — Scalar Prototype"
 type: software
 authors:
   - family-names: "Ali"

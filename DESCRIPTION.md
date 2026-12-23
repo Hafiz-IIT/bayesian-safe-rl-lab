@@ -1,1 +1,1 @@
-Uncertainty-aware action-authorization prototype for studying conservative decisions under uncertain dynamics.
+Scalar Gaussian posterior and uncertainty-interval action-gating prototype; not a reinforcement-learning implementation.

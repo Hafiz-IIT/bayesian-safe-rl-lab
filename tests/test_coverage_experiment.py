@@ -13,6 +13,9 @@ class CoverageExperimentTests(unittest.TestCase):
             self.assertEqual(row["n"], 60)
             self.assertEqual(len(row["per_seed"]), 3)
             self.assertEqual(row["nominal_coverage"], 0.95)
+            self.assertGreaterEqual(row["false_allow_rate"], 0.0)
+            self.assertLessEqual(row["false_allow_rate"], 1.0)
+        self.assertEqual(result["results"]["overconfident_misspecified"]["false_allow_rate"], 1.0)
 
     def test_experiment_is_reproducible(self):
         self.assertEqual(run(seeds=range(2), cases_per_seed=10),

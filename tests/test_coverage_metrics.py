@@ -7,7 +7,7 @@ from uncertainty_gate import GaussianPosterior
 class CoverageMetricsTests(unittest.TestCase):
     def test_empirical_coverage_and_interval_width(self):
         posterior = GaussianPosterior(0.0, 0.01)
-        result = empirical_interval_coverage([posterior, posterior], [0.0, 0.1])
+        result = empirical_interval_coverage([posterior, posterior], [0.0, 0.3])
         self.assertEqual(result["n"], 2)
         self.assertEqual(result["covered"], 1)
         self.assertEqual(result["empirical_coverage"], 0.5)

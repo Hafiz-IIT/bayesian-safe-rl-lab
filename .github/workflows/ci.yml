@@ -18,6 +18,17 @@ jobs:
       - name: Run documented demo
         id: demo
         run: python demo.py
+      - name: Run multi-seed interval coverage experiment
+        id: experiment
+        run: python run_coverage_experiment.py
+      - name: Upload coverage experiment output
+        if: steps.experiment.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayesian-interval-coverage-experiment
+          path: results/interval_coverage_experiment.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Fail workflow when verification fails
-        if: steps.tests.outcome != 'success' || steps.demo.outcome != 'success'
+        if: steps.tests.outcome != 'success' || steps.demo.outcome != 'success' || steps.experiment.outcome != 'success'
         run: exit 1

@@ -1,13 +1,13 @@
 import unittest
 
-from run_coverage_experiment import run, run_truth_sweep
+from run_coverage_experiment import run, run_truth_sweep, run_noise_sensitivity_sweep
 
 
 class CoverageExperimentTests(unittest.TestCase):
     def test_experiment_compares_prior_specification_regimes(self):
         result = run(seeds=range(3), cases_per_seed=20)
         self.assertEqual(set(result["results"]), {
-            "well_specified_broad", "mildly_misspecified_broad", "overconfident_misspecified"
+            "reference_broad", "mildly_misspecified_broad", "overconfident_misspecified"
         })
         for row in result["results"].values():
             self.assertEqual(row["n"], 60)
@@ -34,7 +34,7 @@ class CoverageExperimentTests(unittest.TestCase):
             self.assertTrue(truth_result["common_random_numbers_across_priors"])
             configs = truth_result["results"]
             self.assertEqual(set(configs), {
-                "well_specified_broad", "mildly_misspecified_broad", "overconfident_misspecified"
+                "reference_broad", "mildly_misspecified_broad", "overconfident_misspecified"
             })
             digests = {
                 config: tuple(row["shared_observation_sha256"] for row in data["per_seed"])
@@ -48,6 +48,38 @@ class CoverageExperimentTests(unittest.TestCase):
                 self.assertLessEqual(row["review_rate"], 1.0)
         above = result["results"]["above_limit"]["results"]["overconfident_misspecified"]
         self.assertEqual(above["false_allow_rate"], 1.0)
+
+    def test_noise_sweep_covers_multiple_variances_with_paired_draws(self):
+        result = run_noise_sensitivity_sweep(
+            seeds=range(3), cases_per_seed=20,
+            observation_variances=(0.1, 0.25),
+        )
+        self.assertEqual(set(result["results"]), {"0.1", "0.25"})
+        for variance_result in result["results"].values():
+            self.assertEqual(set(variance_result), {"below_limit", "at_limit", "above_limit"})
+            for truth_result in variance_result.values():
+                configs = truth_result["results"]
+                self.assertEqual(set(configs), {
+                    "reference_broad", "mildly_misspecified_broad", "overconfident_misspecified"
+                })
+                digests = {
+                    config: tuple(row["shared_observation_sha256"] for row in data["per_seed"])
+                    for config, data in configs.items()
+                }
+                self.assertEqual(len(set(digests.values())), 1)
+                for row in configs.values():
+                    self.assertEqual(row["n"], 60)
+                    self.assertEqual(len(row["per_seed"]), 3)
+
+    def test_noise_sweep_is_reproducible(self):
+        kwargs = dict(
+            seeds=range(2), cases_per_seed=10,
+            observation_variances=(0.1, 0.25),
+        )
+        self.assertEqual(
+            run_noise_sensitivity_sweep(**kwargs),
+            run_noise_sensitivity_sweep(**kwargs),
+        )
 
     def test_invalid_seeds_are_rejected(self):
         for seeds in ([1], [1, 1], [True, 2]):

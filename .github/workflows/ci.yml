@@ -26,7 +26,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bayesian-interval-coverage-experiment
-          path: results/interval_coverage_experiment.json
+          path: |
+            results/interval_coverage_experiment.json
+            results/threshold_truth_sweep.json
+            results/noise_sensitivity_sweep.json
           if-no-files-found: error
           retention-days: 90
       - name: Fail workflow when verification fails

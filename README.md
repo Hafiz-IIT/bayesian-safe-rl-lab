@@ -1,30 +1,23 @@
 # Gaussian Uncertainty Action Gate
 
-A scalar Gaussian-belief prototype that uses an uncertainty interval to choose between ALLOW, VERIFY, and BLOCK. It is not a reinforcement-learning implementation.
-
-## Research question
-How should uncertainty in a predicted hazard influence whether an autonomous controller proceeds, gathers more evidence, or defers an action?
+A scalar Gaussian-belief prototype that uses posterior uncertainty intervals to choose between ALLOW, VERIFY and BLOCK. It is not a reinforcement-learning implementation.
 
 ## Implemented
-- Normal-Normal conjugate posterior update with known observation variance
-- uncertainty interval construction using a configurable z-score
+- Normal–Normal conjugate posterior update with known observation variance
+- uncertainty intervals and configurable z-score
 - conservative three-way action gate
-- finite-value and variance validation
-- deterministic demo and unit tests
+- held-out coverage diagnostics and Wilson intervals
+- deterministic demo, 30-seed prior-misspecification experiment and unit tests
+
+## Completed supplementary experiment
+
+The synthetic 30-seed experiment evaluated 6,000 cases per prior configuration. Empirical 95% interval coverage was 95.55% for the correctly centered broad prior, 94.97% for the mildly misspecified broad prior, and 0% for the overconfident misspecified prior. The latter produced a false-ALLOW rate of 100% in the declared setup. See [CI run 51772459386](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772459386).
 
 ## Decision rule
-For predicted interval [mu-r, mu+r] and threshold tau:
-- ALLOW if the entire interval is at or below tau
-- VERIFY if the interval overlaps tau
-- BLOCK if the entire interval is above tau
-
-This is an illustrative scalar rule. It is not automatically calibrated and is not a formal safety guarantee.
-
-## Run
-    python demo.py
-    python -m unittest discover -s tests -v
+For predicted interval [μ−r, μ+r] and threshold τ:
+- ALLOW if the entire interval is at or below τ
+- VERIFY if the interval overlaps τ
+- BLOCK if the entire interval is above τ
 
 ## Limitations
-The model is scalar, assumes known observation noise, and does not represent sequential control dynamics or policy learning. It is not a complete Bayesian reinforcement-learning algorithm.
-
-See [EVALUATION.md](EVALUATION.md) for the proposed calibration and stress-test protocol.
+Scalar Normal–Normal simulation with known observation variance only. It is not operational calibration, a formal safety certificate, a sequential RL algorithm or a robotics deployment. The broader multi-noise, threshold-shift and distribution-shift study remains outstanding.

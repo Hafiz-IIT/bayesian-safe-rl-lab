@@ -7,11 +7,16 @@ A scalar Gaussian-belief prototype that uses posterior uncertainty intervals to 
 - uncertainty intervals and configurable z-score
 - conservative three-way action gate
 - held-out coverage diagnostics and Wilson intervals
-- deterministic demo, 30-seed prior-misspecification experiment and unit tests
+- common-random-number comparisons across prior configurations
+- below/at/above-threshold truth-position sweep
+- deterministic demo, experiments and unit tests
 
-## Completed supplementary experiment
+## Experiments
 
-The synthetic 30-seed experiment evaluated 6,000 cases per prior configuration. Empirical 95% interval coverage was 95.55% for the correctly centered broad prior, 94.97% for the mildly misspecified broad prior, and 0% for the overconfident misspecified prior. The latter produced a false-ALLOW rate of 100% in the declared setup. See [CI run 51772459386](https://github.com/Hafiz-IIT/bayesian-safe-rl-lab/actions/runs/51772459386).
+1. **Prior-misspecification study:** 30 seeds × 200 cases × three prior configurations at a fixed above-threshold truth, with identical observation draws reused across priors.
+2. **Threshold-position study:** 30 seeds × 200 cases × three truth positions (below, exactly at, and above the action limit) × three prior configurations, again with identical draws across priors. Per-seed paired differences are reported against the correctly centered broad prior.
+
+The second study distinguishes unsafe ALLOW decisions from false BLOCK decisions and review burden. Wilson intervals describe binomial sampling uncertainty conditional on the generated cases; they do not establish posterior calibration.
 
 ## Decision rule
 For predicted interval [μ−r, μ+r] and threshold τ:
@@ -20,4 +25,4 @@ For predicted interval [μ−r, μ+r] and threshold τ:
 - BLOCK if the entire interval is above τ
 
 ## Limitations
-Scalar Normal–Normal simulation with known observation variance only. It is not operational calibration, a formal safety certificate, a sequential RL algorithm or a robotics deployment. The broader multi-noise, threshold-shift and distribution-shift study remains outstanding.
+Scalar Normal–Normal simulation with known observation variance only. It is not operational calibration, a formal safety certificate, a sequential RL algorithm or a robotics deployment. Multi-noise and distribution-shift experiments remain outstanding.

@@ -1,3 +1,13 @@
 # Status
 
-The scalar Normal–Normal posterior update, interval ALLOW/VERIFY/BLOCK gate, held-out coverage diagnostics and 30-seed prior-misspecification experiment are implemented. The experiment evaluates 6,000 cases per prior configuration and exposes a severe failure under the overconfident misspecified prior. It is a synthetic scalar diagnostic, not operational calibration or a safety certificate. No sequential RL algorithm is implemented.
+## Implemented
+- scalar Normal–Normal posterior update with known observation variance
+- uncertainty intervals and conservative ALLOW / VERIFY / BLOCK gate
+- empirical coverage and Wilson intervals
+- 30-seed prior-misspecification experiment with common random numbers across prior configurations
+- supplementary three-position threshold sweep (truth below, at and above the action limit), paired across priors on identical observation draws
+- per-seed paired differences in false-ALLOW, false-BLOCK and review rates
+- deterministic tests and CI artifact outputs
+
+## Evidence boundary
+These are synthetic scalar Normal–Normal diagnostics with known observation variance. Common random numbers improve comparison across priors but do not eliminate model misspecification. The three truth positions are fixed points, not a continuous operational risk distribution. No sequential RL, operational calibration, formal safety certificate or robotics deployment is claimed.
